@@ -1,15 +1,13 @@
-# Remix compiler artifacts
-**/artifacts/
-**/artifacts/**
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.18;
 
-# Remix plugin state folders
-deps/
-states/
+contract SimpleStorage {
+    uint256 favoriteNumber;
 
-# Debug info
-*.dbg.json
-*.tsbuildinfo
+    function store(uint256 _favoriteNumber) public {
+        favoriteNumber = _favoriteNumber;
+    }
 
-# Optional
-.env
-.env.local
+    function retrieve() public view returns (uint256) {
+        return favoriteNumber;
+ }
